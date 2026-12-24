@@ -325,7 +325,7 @@ export function Settings() {
         <div className="settings-title">
           <h2>Discord</h2>
         </div>
-        <Toggle on={presence.on} label="Show rcode on your profile" hint="The mode, agent, model and language you use" onChange={() => share({ on: !presence.on })} />
+        <Toggle on={presence.on} label="Show rcode on your profile" hint="The mode you are in and the language you edit, nothing about agents" onChange={() => share({ on: !presence.on })} />
         {presence.on && <Toggle on={presence.project} label="Show project name" hint="Everyone who sees your profile can read it" onChange={() => share({ project: !presence.project })} />}
 
         <TerminalSettings />

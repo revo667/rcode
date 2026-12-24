@@ -52,7 +52,7 @@ Mesaja dosya, klasör ve görsel eklenir: ⌘U ya da ataç düğmesi, pencereye 
 
 ## Discord
 
-Discord açıkken profilde ajan, model, mod ve düzenlenen dilin adı görünür. Proje adı ayarlardan açılmadıkça gönderilmez, dosya adı ve mesaj hiç gönderilmez. Tamamı da ayarlardan kapatılır. Uygulama kimliği `src/presence.ts` dosyasındadır.
+Discord açıkken profilde rcode görünür. Bulunulan mod yazar (Workspace, terminal, editör), IDE'de düzenlenen dil de eklenir. Ajanlarla ilgili hiçbir şey gönderilmez. Proje adı ayarlardan açılmadıkça gönderilmez, dosya adı ve mesaj hiç gönderilmez. Tamamı da ayarlardan kapatılır. Uygulama kimliği `src/presence.ts` dosyasındadır.
 
 ## Kullanım
 

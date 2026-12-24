@@ -41,7 +41,11 @@ fn reply(pipe: &mut (impl Read + Write), done: impl Fn(&Value) -> bool) -> io::R
         match op {
             2 => return Err(said(&body)),
             3 => write_frame(pipe, 4, &body)?,
-            _ if done(&body) => return if body["evt"] == "ERROR" { Err(said(&body["data"])) } else { Ok(()) },
+            _ if done(&body) => {
+                #[cfg(test)]
+                println!("{body}");
+                return if body["evt"] == "ERROR" { Err(said(&body["data"])) } else { Ok(()) };
+            }
             _ => {}
         }
     }
@@ -126,7 +130,7 @@ mod tests {
     fn live() {
         let mut pipe = open().expect("Discord is not running");
         greet(&mut pipe, &std::env::var("DISCORD_APP").unwrap()).unwrap();
-        show(&mut pipe, &json!({ "details": "Working with Claude Code", "state": "Opus 5.6", "instance": false })).unwrap();
+        show(&mut pipe, &json!({ "assets": { "large_image": std::env::var("DISCORD_LOGO").unwrap(), "large_text": "rcode" }, "timestamps": { "start": 1 }, "instance": false })).unwrap();
         std::thread::sleep(std::time::Duration::from_secs(2));
     }
 }

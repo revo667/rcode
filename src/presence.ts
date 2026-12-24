@@ -3,6 +3,7 @@ import { api } from './bridge.ts'
 import { get, onChange, placeOf, type State } from './store.ts'
 
 const APP = '1585463531208314892'
+const LOGO = 'https://raw.githubusercontent.com/revo667/rcode/main/src-tauri/icons/discord.png'
 const SETTLE = 1500
 const GAP = 5000
 
@@ -17,7 +18,7 @@ export function startPresence() {
     timer = undefined
     last = Date.now()
     const sent = wanted
-    const activity = sent ? { ...JSON.parse(sent), timestamps: { start: started }, instance: false } : null
+    const activity = sent ? { ...JSON.parse(sent), assets: { large_image: LOGO, large_text: 'rcode' }, timestamps: { start: started }, instance: false } : null
     const ok = await api.discord(APP, activity).catch(() => false)
     shown = ok || !sent ? sent : ''
     if (wanted !== sent) plan()
@@ -31,7 +32,7 @@ export function startPresence() {
   const look = () => {
     const s = get()
     if (!s.ready) return
-    const same = seen && (['view', 'presence', 'runtime', 'active', 'draft', 'catalog', 'ide', 'place', 'terminal'] as const).every(k => seen![k] === s[k])
+    const same = seen && (['view', 'presence', 'active', 'draft', 'ide', 'place', 'terminal'] as const).every(k => seen![k] === s[k])
     seen = s
     if (same) return
     const next = s.presence.on ? JSON.stringify(activityOf(s, placeOf(s))) : ''
